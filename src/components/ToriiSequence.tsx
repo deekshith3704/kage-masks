@@ -41,18 +41,24 @@ export default function ToriiSequence({ className = "" }: { className?: string }
     // Load the frame we need first, then the rest
     const first = target();
     const order = [first, ...Array.from({ length: FRAMES }, (_, i) => i).filter((i) => i !== first)];
-    for (const i of order) {
-      const img = new Image();
-      img.decoding = "async";
-      img.onload = () => { if (i === target()) { current = -1; draw(i); } };
-      img.src = src(i);
-      imgs[i] = img;
-      if (reduce) break;
-    }
+    // Load the frames only when the section comes near the screen
+    const load = () => {
+      for (const i of order) {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => { if (i === target()) { current = -1; draw(i); } };
+        img.src = src(i);
+        imgs[i] = img;
+        if (reduce) break;
+      }
+    };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "600px" });
+    io.observe(c);
 
     addEventListener("scroll", on, { passive: true });
     addEventListener("resize", on);
     return () => {
+      io.disconnect();
       removeEventListener("scroll", on);
       removeEventListener("resize", on);
       cancelAnimationFrame(raf);

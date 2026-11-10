@@ -49,20 +49,26 @@ export default function OniMask({ className = "" }: { className?: string }) {
     };
 
     const order = [Math.round(mid), ...Array.from({ length: FRAMES }, (_, i) => i).filter((i) => i !== Math.round(mid))];
-    for (const i of order) {
-      const img = new Image();
-      img.decoding = "async";
-      img.onload = () => { if (i === Math.round(pos)) { current = -1; draw(i); } };
-      img.src = src(i);
-      imgs[i] = img;
-      if (reduce) break;
-    }
+    // Load the frames only when the section comes near the screen
+    const load = () => {
+      for (const i of order) {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => { if (i === Math.round(pos)) { current = -1; draw(i); } };
+        img.src = src(i);
+        imgs[i] = img;
+        if (reduce) break;
+      }
+    };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "600px" });
+    io.observe(c);
 
     if (!reduce) {
       raf = requestAnimationFrame(tick);
       addEventListener("mousemove", onMouse, { passive: true });
     }
     return () => {
+      io.disconnect();
       cancelAnimationFrame(raf);
       removeEventListener("mousemove", onMouse);
     };
