@@ -21,7 +21,6 @@ export default function Footer() {
           <a href="#masks" className="hover:text-gold">Masks</a>
           <a href="#shrine" className="hover:text-gold">Shrine</a>
           <a href="#atelier" className="hover:text-gold">Atelier</a>
-          <a href="#faq" className="hover:text-gold">Ordering</a>
         </div>
       </div>
     </footer>

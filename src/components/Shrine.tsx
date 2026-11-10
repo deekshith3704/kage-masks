@@ -42,11 +42,11 @@ export default function Shrine() {
   const par = (k: number) => ({ transform: `translate3d(0, calc((var(--s,0) - .5) * ${k}px), 0)` });
 
   return (
-    <section ref={ref} id="shrine" className="relative min-h-[150vh] md:min-h-[180vh] overflow-hidden" style={{ background: "linear-gradient(180deg, #07050a 0%, #1b0c18 35%, #3a0f16 70%, #12070b 100%)" }}>
+    <section ref={ref} id="shrine" className="relative min-h-[118vh] md:min-h-[180vh] overflow-hidden" style={{ background: "linear-gradient(180deg, #07050a 0%, #1b0c18 35%, #3a0f16 70%, #12070b 100%)" }}>
       {/* Scene is a fixed-height block so the layout holds when lore cards stack on mobile */}
-      <div className="absolute inset-x-0 top-0 h-[150vh] md:h-[180vh]">
+      <div className="absolute inset-x-0 top-0 h-[118vh] md:h-[180vh]">
       {/* Blood-red sun */}
-      <div className="absolute left-1/2 top-[18%] h-[80vw] max-h-[620px] w-[80vw] max-w-[620px] md:h-[46vw] md:w-[46vw] -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(circle, #e0283a 0%, #a3101f 55%, transparent 72%)", ...par(-260) }} />
+      <div className="absolute left-1/2 top-[30%] md:top-[18%] h-[80vw] max-h-[620px] w-[80vw] max-w-[620px] md:h-[46vw] md:w-[46vw] -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(circle, #e0283a 0%, #a3101f 55%, transparent 72%)", ...par(-260) }} />
 
       {/* Mountains */}
       <svg viewBox="0 0 1440 400" preserveAspectRatio="none" className="absolute inset-x-0 top-[38%] h-[40vh] w-full" style={par(-120)}>
@@ -57,8 +57,8 @@ export default function Shrine() {
       </svg>
 
       {/* Shrine: 3D torii rendered in Blender, orbiting as you scroll */}
-      <div className="absolute inset-x-0 top-[30%] flex justify-center" style={par(80)}>
-        <ToriiSequence className="w-[150vw] max-w-[900px] md:w-[min(92vw,900px)]" />
+      <div className="absolute inset-x-0 top-[39%] md:top-[30%] flex justify-center" style={par(80)}>
+        <ToriiSequence className="w-[104vw] max-w-[900px] md:w-[min(92vw,900px)]" />
       </div>
 
       {/* Mist */}
@@ -77,17 +77,17 @@ export default function Shrine() {
       </div>
 
       {/* Title */}
-      <div className="relative z-30 px-6 pt-[14vh] text-center">
+      <div className="relative z-30 px-6 pt-[15vh] text-center md:pt-[14vh]">
         <Reveal>
           <p className="text-[11px] uppercase tracking-[0.5em] text-gold">神社 · The Shrine</p>
-          <h2 className="mx-auto mt-4 max-w-4xl font-display text-[13vw] font-black leading-[0.95] text-bone md:text-8xl">
+          <h2 className="mx-auto mt-4 max-w-4xl font-display text-[10vw] font-black leading-[0.95] text-bone md:text-8xl">
             BORN WHERE<br />SPIRITS GATHER
           </h2>
         </Reveal>
       </div>
 
       {/* Lore cards */}
-      <div className="relative z-30 mx-auto mt-[75vh] md:mt-[90vh] grid max-w-6xl gap-5 px-6 pb-28 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative z-30 mx-auto mt-[58vh] md:mt-[90vh] grid max-w-6xl gap-5 px-6 pb-28 sm:grid-cols-2 lg:grid-cols-4">
         {LORE.map((l, i) => (
           <Reveal key={l.t} delay={i * 0.12}>
             <div className="group h-full rounded-xl border border-gold/20 bg-black/40 p-6 backdrop-blur-md transition-colors hover:border-gold/60">

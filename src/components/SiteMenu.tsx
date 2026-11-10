@@ -12,9 +12,7 @@ const lenis = () => (window as Window & { lenis?: LenisLike }).lenis;
 const SECTIONS = [
   { k: "面", label: "All masks", page: "/masks" },
   { k: "試", label: "Fitting room", page: "/try-on" },
-  { k: "仮面", label: "The Collection", id: "masks" },
   { k: "匠", label: "The Atelier", id: "atelier" },
-  { k: "問", label: "Ordering", id: "faq" },
 ];
 
 /** Full-screen menu. Anything can open it with `dispatchEvent(new Event("kage:menu"))`. */

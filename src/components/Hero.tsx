@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import HeroSequence from "./HeroSequence";
 import { MASKS } from "./masks-data";
 import { useEffect, useRef } from "react";
 
@@ -22,11 +23,6 @@ export default function Hero() {
       const total = r.height - window.innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / total));
       s.style.setProperty("--p", p.toFixed(4));
-      // Full turn that never goes edge-on: width bottoms out at 45%, a small tilt keeps the depth.
-      const a = p * Math.PI * 2;
-      const c = Math.cos(a);
-      s.style.setProperty("--sx", ((c < 0 ? -1 : 1) * Math.max(Math.abs(c), 0.45)).toFixed(3));
-      s.style.setProperty("--ry", (Math.sin(a) * 28).toFixed(2) + "deg");
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     const onMouse = (e: MouseEvent) => {
@@ -123,27 +119,17 @@ export default function Hero() {
           style={{ background: "linear-gradient(180deg, rgba(190,140,255,.25), transparent 70%)", clipPath: "polygon(40% 0, 60% 0, 100% 100%, 0 100%)" }}
         />
 
-        {/* Character — rotates in 3D on scroll */}
+        {/* Character: puts the mask on as you scroll (frames from the hero video) */}
         <div
-          className="absolute inset-x-0 bottom-0 top-[24%] md:top-[9%] z-20 flex justify-center"
+          className="absolute inset-x-0 bottom-0 top-[22%] md:top-[11%] z-20"
           style={{
-            transformStyle: "preserve-3d",
-            transform:
-              "translate3d(calc(var(--mx,0)*24px), calc(var(--p,0)*4vh), 0) rotateY(calc(var(--ry,0deg) + var(--mx,0)*14deg)) rotateX(calc(var(--my,0)*-6deg)) scaleX(var(--sx,1)) scale(calc(1 + var(--p,0)*0.12))",
+            transform: "translate3d(calc(var(--mx,0)*18px), calc(var(--my,0)*10px + var(--p,0)*3vh), 0) scale(calc(1 + var(--p,0)*0.06))",
+            transformOrigin: "50% 100%",
+            filter: "drop-shadow(0 0 26px rgba(139,61,255,.45)) drop-shadow(0 40px 50px rgba(0,0,0,.7))",
             willChange: "transform",
           }}
         >
-          <div className="relative h-full w-[min(96vw,600px)] md:w-[min(72vw,600px)]">
-            <Image
-              src="/oni.webp"
-              alt="Oni-masked samurai in violet and gold robes"
-              fill
-              priority
-              unoptimized
-              className="object-contain object-bottom"
-              style={{ filter: "drop-shadow(0 0 22px rgba(139,61,255,.55)) drop-shadow(0 40px 50px rgba(0,0,0,.75)) contrast(1.06) saturate(1.1)" }}
-            />
-          </div>
+          <HeroSequence track={wrap} />
         </div>
 
         {/* KAGE — letters split apart on scroll */}

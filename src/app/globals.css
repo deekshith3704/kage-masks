@@ -110,10 +110,6 @@ html.has-cursor .cursor-dot, html.has-cursor .cursor-ring { display: block; }
 .marquee-track { animation: marquee 60s linear infinite; }
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 
-/* FAQ */
-.faq summary::-webkit-details-marker { display: none; }
-.faq[open] > p { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
-
 @media (prefers-reduced-motion: reduce) {
   .petal, .anim-float, .mask-float, .mask-shadow, .ember, .marquee-track, .niche-float { animation: none !important; }
 }
