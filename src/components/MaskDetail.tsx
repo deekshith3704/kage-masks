@@ -100,7 +100,18 @@ export default function MaskDetail({ mask, prev, next, total }: Props) {
       {/* Top bar */}
       <nav className="absolute inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-6 md:px-14">
         <Link href="/" aria-label="KAGE home" className="flex h-11 w-11 items-center justify-center rounded-full border border-bone/70 font-kanji text-xl transition-colors hover:border-gold hover:text-gold">影</Link>
-        <Link href="/#masks" className="text-xs uppercase tracking-[0.35em] text-bone/70 transition-colors hover:text-gold">← The Collection</Link>
+        <Link
+          href={`/#masks-${Number(mask.id)}`}
+          onClick={(e) => {
+            // Return to wherever the visitor came from, on this same mask
+            let from: string | null = null;
+            try { from = sessionStorage.getItem("kage-from"); } catch {}
+            if (from === "collection") { e.preventDefault(); router.push(`/masks#${mask.slug}`); }
+          }}
+          className="flex h-11 items-center text-xs uppercase tracking-[0.35em] text-bone/70 transition-colors hover:text-gold"
+        >
+          ← Back to the masks
+        </Link>
         <div className="flex items-center gap-6">
           <span className="hidden font-display text-sm font-bold tabular-nums text-bone/60 sm:inline">
             <span className="text-bone">{mask.id}</span> / {String(total).padStart(2, "0")}
@@ -119,16 +130,16 @@ export default function MaskDetail({ mask, prev, next, total }: Props) {
             style={{ transform: "rotateY(calc(var(--tx,0) * 22deg)) rotateX(calc(var(--ty,0) * -14deg))", transformStyle: "preserve-3d" }}
           >
             <div className="mask-float relative h-full w-full">
-              <Image
-                src={mask.img}
-                alt={`${mask.name} mask`}
-                fill
-                priority
-                unoptimized
-                sizes="(max-width: 768px) 86vw, 560px"
-                className="object-contain"
-                style={{ filter: `drop-shadow(0 0 30px ${mask.accent}55) drop-shadow(0 50px 50px rgba(0,0,0,.75))` }}
-              />
+                <Image
+                  src={mask.img}
+                  alt={`${mask.name} mask`}
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(max-width: 768px) 86vw, 560px"
+                  className="detail-in object-contain"
+                  style={{ filter: `drop-shadow(0 0 30px ${mask.accent}55) drop-shadow(0 50px 50px rgba(0,0,0,.75))` }}
+                />
             </div>
           </div>
           {/* Floor shadow breathes with the float */}
@@ -141,8 +152,14 @@ export default function MaskDetail({ mask, prev, next, total }: Props) {
         <p className="detail-rise text-[11px] uppercase tracking-[0.4em]" style={{ color: mask.accent, animationDelay: ".25s" }}>{mask.type}</p>
         <h1 className="detail-rise mt-2 font-display text-5xl font-black uppercase leading-[0.9] md:text-7xl" style={{ animationDelay: ".35s" }}>{mask.name}</h1>
         <p className="detail-rise mx-auto mt-3 max-w-xs text-sm font-light leading-relaxed text-bone/70 md:mx-0" style={{ animationDelay: ".45s" }}>{mask.lore}</p>
-        <div className="detail-rise mt-5 flex items-center justify-center gap-5 md:justify-start" style={{ animationDelay: ".55s" }}>
-          <span className="font-display text-lg font-bold text-gold">{mask.price}</span>
+        <div className="detail-rise mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start" style={{ animationDelay: ".55s" }}>
+          <span className="mr-2 font-display text-lg font-bold text-gold">{mask.price}</span>
+          <Link
+            href={`/try-on#${mask.slug}`}
+            className="rounded-full border border-gold/70 px-6 py-2.5 text-xs uppercase tracking-widest text-gold transition-[color,background,border-color,scale] hover:bg-gold hover:text-ink active:scale-95"
+          >
+            Try it on
+          </Link>
           {/* Opens an email to the atelier. Swap the address for the real one before launch. */}
           <a
             href={`mailto:atelier@kage.example?subject=${encodeURIComponent(`Reserve ${mask.name} (${mask.id})`)}`}

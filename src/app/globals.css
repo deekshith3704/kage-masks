@@ -80,6 +80,31 @@ html.has-cursor .cursor-dot, html.has-cursor .cursor-ring { display: block; }
 .detail-fade { animation: detail-in 1.6s ease both; }
 .ember { animation: ember linear infinite; }
 
+/* Try-on figure: masks lift off and settle on */
+@keyframes sf-in {
+  0% { opacity: 0; transform: translate3d(0, -14%, 0) scale(1.18) rotate(-4deg); filter: blur(10px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes sf-out {
+  to { opacity: 0; transform: translate3d(0, 10%, 0) scale(.86) rotate(3deg); filter: blur(8px); }
+}
+.sf-mask-in { animation: sf-in .75s cubic-bezier(.2,.8,.2,1) both; }
+.sf-mask-out { animation: sf-out .5s cubic-bezier(.4,0,1,1) both; }
+
+/* Hall of Faces */
+@keyframes niche-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.niche-float { animation: niche-float 6s ease-in-out infinite; }
+.niche-light { background: radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%); }
+.hall-rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+@media (hover: none) {
+  .niche img { filter: none !important; }
+  .niche .niche-light { opacity: .7; }
+}
+
 /* Mask-name marquee */
 @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 .marquee-track { animation: marquee 60s linear infinite; }
@@ -90,7 +115,7 @@ html.has-cursor .cursor-dot, html.has-cursor .cursor-ring { display: block; }
 .faq[open] > p { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .petal, .anim-float, .mask-float, .mask-shadow, .ember, .marquee-track { animation: none !important; }
+  .petal, .anim-float, .mask-float, .mask-shadow, .ember, .marquee-track, .niche-float { animation: none !important; }
 }
 
 /* Hold intro animations until the loader opens */

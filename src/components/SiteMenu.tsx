@@ -8,9 +8,11 @@ import { MASKS } from "./masks-data";
 type LenisLike = { stop: () => void; start: () => void } | null | undefined;
 const lenis = () => (window as Window & { lenis?: LenisLike }).lenis;
 
+// page: a page of its own; id: a section of the home page
 const SECTIONS = [
+  { k: "面", label: "All masks", page: "/masks" },
+  { k: "試", label: "Fitting room", page: "/try-on" },
   { k: "仮面", label: "The Collection", id: "masks" },
-  { k: "神社", label: "The Shrine", id: "shrine" },
   { k: "匠", label: "The Atelier", id: "atelier" },
   { k: "問", label: "Ordering", id: "faq" },
 ];
@@ -66,14 +68,14 @@ export default function SiteMenu({ home = false }: { home?: boolean }) {
           <ul>
             {SECTIONS.map((s, i) => (
               <li
-                key={s.id}
+                key={s.label}
                 className={`border-b border-bone/10 transition-all duration-700 ${open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
                 style={{ transitionDelay: open ? `${0.08 + i * 0.07}s` : "0s" }}
               >
                 <a
-                  href={home ? `#${s.id}` : `/#${s.id}`}
+                  href={"page" in s ? s.page : home ? `#${s.id}` : `/#${s.id}`}
                   onClick={close}
-                  className="group flex items-baseline gap-5 py-5 md:py-6"
+                  className="group flex items-baseline gap-5 py-4 md:py-5"
                 >
                   <span className="font-display text-xs font-bold tabular-nums text-gold/70">0{i + 1}</span>
                   <span className="font-display text-3xl font-black uppercase leading-none text-bone transition-colors group-hover:text-gold sm:text-4xl">{s.label}</span>
@@ -88,7 +90,10 @@ export default function SiteMenu({ home = false }: { home?: boolean }) {
         </nav>
 
         <div>
-          <p className="text-[11px] uppercase tracking-[0.4em] text-gold">The twelve faces</p>
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-[11px] uppercase tracking-[0.4em] text-gold">The twelve faces</p>
+            <Link href="/masks" onClick={close} className="flex h-11 items-center text-[11px] uppercase tracking-[0.3em] text-bone/70 transition-colors hover:text-gold">The hall of faces →</Link>
+          </div>
           <ul className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-4">
             {MASKS.map((m, i) => (
               <li

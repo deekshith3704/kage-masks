@@ -75,9 +75,9 @@ export default function Hero() {
         <nav className="anim-rise absolute inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-6 md:px-14">
           <a href="#" aria-label="KAGE, back to top" className="flex h-11 w-11 items-center justify-center rounded-full border border-bone/70 font-kanji text-xl transition-colors hover:border-gold hover:text-gold">影</a>
           <div className="flex items-center gap-8 text-sm font-medium tracking-wide md:gap-12">
-            <a href="#shrine" className="hidden md:block hover:text-gold transition-colors">Shrine</a>
-            <a href="#masks" className="hidden md:block hover:text-gold transition-colors">Masks</a>
-            <a href="#atelier" className="hidden md:block hover:text-gold transition-colors">Atelier</a>
+            <a href="#masks" className="hidden md:block hover:text-gold transition-colors">Collection</a>
+            <Link href="/masks" className="hidden md:block hover:text-gold transition-colors">All masks</Link>
+            <Link href="/try-on" className="hidden md:block hover:text-gold transition-colors">Try on</Link>
             <button aria-label="Open menu" onClick={() => dispatchEvent(new Event("kage:menu"))} className="group flex h-11 w-11 flex-col items-end justify-center gap-[5px]">
               <span className="h-[2px] w-6 bg-bone" /><span className="h-[2px] w-4 bg-bone transition-all group-hover:w-6 group-hover:bg-gold" /><span className="h-[2px] w-6 bg-bone" />
             </button>

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Montserrat, Poppins, Shippori_Mincho_B1 } from "next/font/google";
+import { Bodoni_Moda, Jost, Shippori_Mincho_B1 } from "next/font/google";
 import "./globals.css";
 
-const display = Montserrat({
+// Display: high-contrast Didone, the fashion-editorial voice of the brand
+const display = Bodoni_Moda({
   variable: "--nf-display",
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  style: ["normal", "italic"], // variable font: every weight 400-900
 });
 
-const body = Poppins({
+// Body and labels: clean geometric sans
+const body = Jost({
   variable: "--nf-body",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
 });
 
 const kanji = Shippori_Mincho_B1({

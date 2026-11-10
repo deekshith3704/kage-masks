@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 /** Slim header that slides in once the hero has been scrolled past. */
@@ -27,9 +28,10 @@ export default function SiteHeader() {
         </a>
         <nav aria-label="Main" className="hidden items-center gap-10 text-xs uppercase tracking-[0.3em] text-bone/70 md:flex">
           <a href="#masks" className="transition-colors hover:text-gold">Collection</a>
-          <a href="#shrine" className="transition-colors hover:text-gold">Shrine</a>
           <a href="#atelier" className="transition-colors hover:text-gold">Atelier</a>
           <a href="#faq" className="transition-colors hover:text-gold">Ordering</a>
+          <Link href="/masks" className="text-gold transition-colors hover:text-bone">All masks</Link>
+          <Link href="/try-on" className="text-gold transition-colors hover:text-bone">Try on</Link>
         </nav>
         <button
           onClick={() => dispatchEvent(new Event("kage:menu"))}

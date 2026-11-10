@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 
 /** Site-wide premium layer: intro loader, smooth scroll, custom cursor, scroll progress. */
-export default function Experience() {
+export default function Experience({ intro = true }: { intro?: boolean } = {}) {
   const [count, setCount] = useState(0);
   const [done, setDone] = useState(false);
-  const [gone, setGone] = useState(false);
+  const [gone, setGone] = useState(!intro); // pages without the intro never render the loader
   const bar = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
@@ -17,7 +17,7 @@ export default function Experience() {
     // Play the intro once per visit; coming back from a mask page goes straight to its anchor.
     let seen = false;
     try { seen = sessionStorage.getItem("kage-intro") === "1"; sessionStorage.setItem("kage-intro", "1"); } catch {}
-    if (seen) {
+    if (seen || !intro) {
       document.documentElement.classList.add("loaded");
       const id = location.hash;
       // eslint-disable-next-line react-hooks/set-state-in-effect -- skip the loader immediately
@@ -40,7 +40,7 @@ export default function Experience() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [intro]);
 
   // Smooth scroll + progress bar
   useEffect(() => {
